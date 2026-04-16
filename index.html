@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ipagpatawad mo 💔</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #1e1e2f, #3a3a5a);
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  text-align: center;
+  overflow: hidden;
+}
+
+/* Title */
+#mainText {
+  font-size: 40px;
+  margin-bottom: 30px;
+}
+
+/* Buttons area */
+.buttons {
+  position: relative;
+  width: 320px;
+  height: 120px;
+  margin: auto;
+}
+
+/* Buttons */
+button {
+  padding: 12px 20px;
+  font-size: 18px;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  position: absolute;
+}
+
+#yesBtn {
+  background: #2ed573;
+  left: 20px;
+  top: 40px;
+}
+
+#noBtn {
+  background: #ff4757;
+  left: 170px;
+  top: 40px;
+}
+
+/* Scene */
+#scene {
+  display: none;
+  margin-top: 20px;
+}
+
+/* GIF */
+#gif {
+  width: 260px;
+  border-radius: 15px;
+}
+
+/* Envelope */
+#envelope {
+  font-size: 55px;
+  cursor: pointer;
+  margin-top: 15px;
+}
+
+/* Letter */
+#letter {
+  display: none;
+  font-size: 24px;
+  margin-top: 15px;
+}
+
+/* Flow particles */
+.particle {
+  position: absolute;
+  font-size: 18px;
+  animation: flowUp 4s linear forwards;
+}
+
+@keyframes flowUp {
+  0% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0;
+  }
+  10% { opacity: 1; }
+  100% {
+    transform: translate(var(--x), -200px) scale(1.6);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div>
+  <div id="mainText">Ipagpatawad mo ang aking kapangahasan</div>
+
+  <div class="buttons" id="btnArea">
+    <button id="yesBtn">Yes 💖</button>
+    <button id="noBtn">He'll nah 😤</button>
+  </div>
+
+  <div id="scene">
+    <img id="gif" src="https://media.giphy.com/media/wvYNSqBAMDVx8CEYkt/giphy.gif">
+    <div id="envelope">📩</div>
+    <div id="letter">Lesss goooo bati na tayo ahhh... hayaan mo di na mauulit, libre nalang kita ice cream pag mayaman na ako 💖</div>
+  </div>
+
+  <!-- MUSIC -->
+  <audio id="bgMusic" src="ipagpatawad_mo.m4a"></audio>
+</div>
+
+<script>
+let noClick = 0;
+let converted = false;
+
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const area = document.getElementById("btnArea");
+const music = document.getElementById("bgMusic");
+
+/* Move button */
+function moveButton() {
+  const maxX = area.clientWidth - noBtn.offsetWidth;
+  const maxY = area.clientHeight - noBtn.offsetHeight;
+
+  noBtn.style.left = Math.random() * maxX + "px";
+  noBtn.style.top = Math.random() * maxY + "px";
+}
+
+noBtn.addEventListener("mouseenter", moveButton);
+
+noBtn.addEventListener("click", () => {
+  noClick++;
+
+  if (noClick === 1) noBtn.innerText = "sure ka ayaw mo? 🤨";
+  else if (noClick === 2) noBtn.innerText = "sure na sure na talaga?? 😐";
+  else if (noClick === 3) {
+    noBtn.innerText = "Yes 💖";
+    noBtn.style.background = "#2ed573";
+    converted = true;
+  }
+  else if (converted) showScene();
+
+  moveButton();
+});
+
+yesBtn.addEventListener("click", showScene);
+
+function showScene() {
+  document.getElementById("btnArea").style.display = "none";
+  document.getElementById("mainText").innerText = "";
+  document.getElementById("scene").style.display = "block";
+}
+
+/* Envelope click → MUSIC + FLOW + LETTER */
+document.getElementById("envelope").addEventListener("click", () => {
+  document.getElementById("letter").style.display = "block";
+
+  // MUSIC (ONLY HERE)
+  music.currentTime = 0;
+  music.play().catch(err => console.log(err));
+
+  // FLOW EFFECT
+  let flow = setInterval(createFlowParticle, 120);
+  setTimeout(() => clearInterval(flow), 5000);
+});
+
+/* Flowing particles */
+function createFlowParticle() {
+  const p = document.createElement("div");
+  p.classList.add("particle");
+
+  const icons = ["💖", "✨", "💗", "🌸", "💞"];
+  p.innerHTML = icons[Math.floor(Math.random() * icons.length)];
+
+  p.style.left = (window.innerWidth / 2) + "px";
+  p.style.top = (window.innerHeight - 150) + "px";
+
+  const drift = (Math.random() * 200 - 100) + "px";
+  p.style.setProperty("--x", drift);
+
+  document.body.appendChild(p);
+
+  setTimeout(() => p.remove(), 4000);
+}
+</script>
+
+</body>
+</html>
